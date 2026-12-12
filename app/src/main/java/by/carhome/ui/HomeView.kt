@@ -198,7 +198,7 @@ class HomeView(
         rangeBadge.visibility = View.GONE
         putRun(rangeBig, 41f, 482f)
         put(fuelBar, 41f, 516f, px(352f), px(18f))
-        fuelBar.mark = Thresholds.FUEL_LOW_LITERS / by.carhome.data.EcarxCarDataSource.FUEL_TANK_L
+        fuelBar.mark = Thresholds.fuelBarFraction(Thresholds.FUEL_LOW_LITERS)
 
         // right column
         put(state, 1342f, 115f, px(402f), px(251f))
@@ -292,7 +292,7 @@ class HomeView(
         }
         if (o == null || o.rangeKm != n.rangeKm || o.fuelLiters != n.fuelLiters) {
             rangeBig.setParts(n.rangeKm?.toString() ?: "—", context.getString(R.string.unit_km_slash), oneDecimal(n.fuelLiters), context.getString(R.string.unit_l))
-            fuelBar.progress = (n.fuelLiters ?: 0f) / by.carhome.data.EcarxCarDataSource.FUEL_TANK_L
+            fuelBar.progress = Thresholds.fuelBarFraction(n.fuelLiters ?: 0f)
         }
         if (o == null || o.lowFuel != n.lowFuel) {
             rangeKey.setParts(if (n.lowFuel) fuelLowText else rangeText)

@@ -9,6 +9,13 @@ import org.junit.Test
 class DecodeTest {
     private fun b(vararg v: Int) = ByteArray(v.size) { v[it].toByte() }
 
+    @Test fun fuelBarReachesFullAtObservedSensorMaximum() {
+        for ((raw, fraction) in listOf(0 to 0f, 43 to 43f / 89f, 89 to 1f, 100 to 1f)) {
+            val liters = Decode.fuelLiters(b(raw), EcarxCarDataSource.FUEL_TANK_L)!!
+            assertEquals(fraction, Thresholds.fuelBarFraction(liters), 1e-5f)
+        }
+    }
+
     @Test fun autoHoldSwapsArmedAndHolding() {
         assertEquals(0, Decode.autoHold(b(0)))
         assertEquals(2, Decode.autoHold(b(1)))
