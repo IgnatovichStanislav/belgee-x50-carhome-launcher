@@ -11,8 +11,8 @@ class DecodeTest {
 
     @Test fun fuelBarReachesFullAtObservedSensorMaximum() {
         for ((raw, fraction) in listOf(0 to 0f, 43 to 43f / 89f, 89 to 1f, 100 to 1f)) {
-            val liters = Decode.fuelLiters(b(raw), EcarxCarDataSource.FUEL_TANK_L)!!
-            assertEquals(fraction, Thresholds.fuelBarFraction(liters), 1e-5f)
+            val state = CarState(fuelLevelRaw = Decode.fuelLevel(b(raw)))
+            assertEquals(fraction, state.fuelBarFraction, 1e-5f)
         }
     }
 
@@ -34,15 +34,15 @@ class DecodeTest {
     }
 
     @Test fun fuelPercentToLitres() {
-        assertEquals(45f, Decode.fuelLiters(b(100), 45f)!!, 1e-4f)
-        assertEquals(22.5f, Decode.fuelLiters(b(50), 45f)!!, 1e-4f)
-        assertEquals(0f, Decode.fuelLiters(b(0), 45f)!!, 1e-4f)
+        assertEquals(45f, CarState(fuelLevelRaw = 100).fuelLiters!!, 1e-4f)
+        assertEquals(22.5f, CarState(fuelLevelRaw = 50).fuelLiters!!, 1e-4f)
+        assertEquals(0f, CarState(fuelLevelRaw = 0).fuelLiters!!, 1e-4f)
     }
 
     @Test fun fuelInvalidIsNull() {
-        assertNull(Decode.fuelLiters(b(0xff), 45f)) // -1 as a signed byte
-        assertNull(Decode.fuelLiters(b(), 45f))
-        assertNull(Decode.fuelLiters(null, 45f))
+        assertNull(Decode.fuelLevel(b(0xff))) // -1 as a signed byte
+        assertNull(Decode.fuelLevel(b()))
+        assertNull(Decode.fuelLevel(null))
     }
 
     @Test fun tripFromOdometer() {

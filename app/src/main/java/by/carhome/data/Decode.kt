@@ -7,9 +7,8 @@ object Decode {
         when (it[0].toInt() and 0xff) { 1 -> 2; 2 -> 1; else -> 0 }
     }
 
-    /** Fuel level byte in percent → litres; a negative byte means no data. */
-    fun fuelLiters(raw: ByteArray?, tankL: Float): Float? =
-        raw?.takeIf { it.size == 1 && it[0] >= 0 }?.let { it[0] / 100f * tankL }
+    /** Raw SX11 fuel level from VHAL property 0x28700207. Negative bytes mean unavailable. */
+    fun fuelLevel(raw: ByteArray?): Int? = raw?.singleOrNull()?.toInt()?.takeIf { it >= 0 }
 
     /** Boot time in whole minutes since the epoch: identifies one ignition cycle. */
     fun bootMinute(nowMs: Long, elapsedMs: Long): Long = (nowMs - elapsedMs) / 60_000

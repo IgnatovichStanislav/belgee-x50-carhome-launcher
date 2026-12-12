@@ -198,7 +198,7 @@ class HomeView(
         rangeBadge.visibility = View.GONE
         putRun(rangeBig, 41f, 482f)
         put(fuelBar, 41f, 516f, px(352f), px(18f))
-        fuelBar.mark = Thresholds.fuelBarFraction(Thresholds.FUEL_LOW_LITERS)
+        fuelBar.mark = Thresholds.FUEL_BAR_LOW_MARK
 
         // right column
         put(state, 1342f, 115f, px(402f), px(251f))
@@ -290,9 +290,9 @@ class HomeView(
             speed.setParts(n.speedKmh?.toString() ?: "—", context.getString(R.string.unit_kmh))
             updateMotion()
         }
-        if (o == null || o.rangeKm != n.rangeKm || o.fuelLiters != n.fuelLiters) {
+        if (o == null || o.rangeKm != n.rangeKm || o.fuelLevelRaw != n.fuelLevelRaw) {
             rangeBig.setParts(n.rangeKm?.toString() ?: "—", context.getString(R.string.unit_km_slash), oneDecimal(n.fuelLiters), context.getString(R.string.unit_l))
-            fuelBar.progress = Thresholds.fuelBarFraction(n.fuelLiters ?: 0f)
+            fuelBar.progress = n.fuelBarFraction
         }
         if (o == null || o.lowFuel != n.lowFuel) {
             rangeKey.setParts(if (n.lowFuel) fuelLowText else rangeText)

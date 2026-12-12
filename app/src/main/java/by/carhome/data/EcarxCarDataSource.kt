@@ -255,14 +255,13 @@ class EcarxCarDataSource(context: Context) : CarDataSource {
 
     /** 0.5 Hz tier. */
     private fun readSlow(): CarState {
-        val fuelL = Decode.fuelLiters(vhalBytes(P_REMAINING_OIL), FUEL_TANK_L)
         val battery = vhalBytes(P_BATTERY_VOL)?.takeIf { it.isNotEmpty() }?.let { it.u() / 10f }
         val odo = sensor(S_ODOMETER)
         val state = CarState(
             wifiSsid = wifiSsid(),
             btDevice = btDevice(),
             rangeKm = sensor(S_RANGE)?.roundToInt(),
-            fuelLiters = fuelL,
+            fuelLevelRaw = Decode.fuelLevel(vhalBytes(P_REMAINING_OIL)),
             odometerKm = odo?.roundToInt(),
             tripKm = trip(odo),
             batteryV = battery,

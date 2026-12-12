@@ -53,7 +53,7 @@ data class CarState(
     val btDevice: String? = null,          // null = no device
     // top right group
     val rangeKm: Int? = null,
-    val fuelLiters: Float? = null,
+    val fuelLevelRaw: Int? = null,
     val consumptionL100: Float? = null,
     val odometerKm: Int? = null,
     // left tiles
@@ -98,6 +98,9 @@ data class CarState(
     // Engine running (SENSOR_TYPE_ENGINE_STATE). Battery threshold depends on it.
     val engineRunning: Boolean? = null,
 ) {
+    val fuelLiters = fuelLevelRaw?.let { it / 100f * EcarxCarDataSource.FUEL_TANK_L }
+    val fuelBarFraction = (fuelLevelRaw ?: 0).coerceIn(0, Thresholds.FUEL_BAR_FULL_RAW).toFloat() / Thresholds.FUEL_BAR_FULL_RAW
+
     val anyCarWarning: Boolean
         get() = coolantOverheat == true || oilPressureLow == true || gearboxOverheat == true || tireWarning == true
     val beltWarning: Boolean get() = beltDriver == false || beltPassenger == false
