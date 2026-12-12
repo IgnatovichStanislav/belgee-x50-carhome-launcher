@@ -33,9 +33,11 @@ class DecodeTest {
         assertNull(Decode.autoHold(b(1, 0)))
     }
 
-    @Test fun fuelPercentToLitres() {
+    @Test fun calibratedFuelLevelToLitres() {
         assertEquals(45f, CarState(fuelLevelRaw = 100).fuelLiters!!, 1e-4f)
-        assertEquals(22.5f, CarState(fuelLevelRaw = 50).fuelLiters!!, 1e-4f)
+        assertEquals(45f, CarState(fuelLevelRaw = 89).fuelLiters!!, 1e-4f)
+        assertNull(CarState().fuelLiters)
+        assertEquals(21.74157f, CarState(fuelLevelRaw = 43).fuelLiters!!, 1e-4f)
         assertEquals(0f, CarState(fuelLevelRaw = 0).fuelLiters!!, 1e-4f)
     }
 

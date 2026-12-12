@@ -5,10 +5,10 @@ object Thresholds {
     const val TIRE_LOW_BAR = 1.9f
     const val TIRE_HIGH_BAR = 3.2f
     const val TIRE_TEMP_HIGH_C = 90
-    const val FUEL_LOW_LITERS = 6.8f // ~15% of 45 L: the cluster lamp was on at 14%
+    const val FUEL_LOW_RAW = 15 // The cluster lamp was on at raw level 14.
     // VHAL 0x28700207 reached 0x59 after both calibration fills.
     const val FUEL_BAR_FULL_RAW = 0x59
-    const val FUEL_BAR_LOW_MARK = FUEL_LOW_LITERS / EcarxCarDataSource.FUEL_TANK_L * 100f / FUEL_BAR_FULL_RAW
+    val FUEL_BAR_LOW_MARK = FUEL_LOW_RAW.toFloat() / FUEL_BAR_FULL_RAW
 
     const val RANGE_LOW_KM = 55
     const val COOLANT_HIGH_C = 105
